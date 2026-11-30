@@ -72,11 +72,11 @@
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --t-display: clamp(2.5rem, 7vw, 5rem);
-  --t-h2: clamp(1.7rem, 3.2vw, 2.5rem);
-  --t-h3: clamp(1.25rem, 2.2vw, 1.75rem);
-  --t-body: 1rem;
-  --t-small: 0.9375rem;
-  --t-micro: 0.8125rem;
+  --t-h2: clamp(1.85rem, 3.4vw, 2.75rem);
+  --t-h3: clamp(1.375rem, 2.4vw, 1.9rem);
+  --t-body: 1.0625rem;
+  --t-small: 1rem;
+  --t-micro: 0.875rem;
 
   --shell: 64rem;
   --section-gap: clamp(4rem, 8vw, 7rem);
@@ -218,7 +218,7 @@ h4 {
 }
 
 .wordmark {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -319,7 +319,7 @@ h4 {
 }
 
 .lang-btn {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--ink-soft);
   padding: 0.25rem 0.45rem;
@@ -425,7 +425,7 @@ h4 {
 }
 
 .hero-aside p {
-  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.35;
@@ -713,14 +713,14 @@ h4 {
 
 .dg-label {
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
   fill: var(--ink);
 }
 
 .dg-sub {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   fill: var(--ink-soft);
 }
@@ -810,7 +810,7 @@ h4 {
 
 .rail-step {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -837,7 +837,7 @@ h4 {
 }
 
 .role-title {
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   font-weight: 500;
 }
 
@@ -1192,7 +1192,7 @@ textarea.input {
 }
 
 .footer-label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1276,7 +1276,7 @@ textarea.input {
 
 .case-standfirst {
   position: relative;
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   color: var(--ink-mid);
   max-width: 58ch;
 }
@@ -1292,7 +1292,7 @@ textarea.input {
 }
 
 .case-fact dt {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1398,7 +1398,7 @@ textarea.input {
 
 .stat-value {
   font-family: var(--display);
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1436,7 +1436,7 @@ textarea.input {
 }
 
 .matrix thead th {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
@@ -1608,9 +1608,9 @@ textarea.input {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
-}
 
-@media (max-width: 52rem) {
+  /* The nav collapses behind the toggle here, not at 52rem: between the
+     two widths it ran into the LinkedIn and CV links on its right. */
   .site-nav {
     position: static;
     transform: none;
@@ -1644,7 +1644,9 @@ textarea.input {
   .header-link {
     display: none;
   }
+}
 
+@media (max-width: 52rem) {
   .hero-aside {
     text-align: left;
     margin-left: 0;
