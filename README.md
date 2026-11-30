@@ -16,6 +16,8 @@ assets/js/script.js                     nav, scroll spy, repo filter
 assets/js/projects.js                   repository list from the GitHub API
 assets/js/email.js                      contact form via EmailJS
 downloads/                              CV
+tools/check_site.py                     i18n + link checks (standard library)
+.github/workflows/pages.yml             run the checks, then deploy to Pages
 ```
 
 ## Running it locally
@@ -26,6 +28,25 @@ python3 -m http.server 4173
 
 Then open <http://localhost:4173>. A plain file open works too, except that the
 GitHub API call needs an http origin.
+
+## Checks
+
+```bash
+python3 tools/check_site.py
+```
+
+Standard library only, no packages to install. It fails on three things that
+have each broken quietly before: an i18n key used in the HTML that English does
+not define, a key English has that NL or VI is missing, and a local link whose
+file or `#fragment` does not exist. CI runs the same command on Python 3.12 and
+the deploy only runs if it passes.
+
+## Deploying
+
+`.github/workflows/pages.yml` uploads the repository root to GitHub Pages on
+every push to `main`. For it to be the thing that publishes the site, repository
+**Settings → Pages → Source** must be set to **GitHub Actions**; on "Deploy from
+a branch" the workflow still runs the checks but its deploy step is ignored.
 
 ## Editing
 
