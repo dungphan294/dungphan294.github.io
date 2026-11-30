@@ -1,122 +1,127 @@
-class ProjectsManager {
-  constructor() {
-    this.projects = [];
-    this.isLoaded = false;
-  }
+'use strict';
 
-  async loadProjects() {
-    try {
-      const response = await fetch(
-        "https://api.github.com/users/dungphan294/repos?sort=pushed&direction=desc&per_page=30",
-      );
-      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-      const repos = await response.json();
-      this.projects = repos
-        .filter(
-          (r) => !r.fork && !r.full_name.includes("dungphan294.github.io"),
-        )
-        .slice(0, 20)
-        .map((r) => this.mapRepo(r));
-      this.isLoaded = true;
-    } catch (error) {
-      console.error("Error loading projects from GitHub:", error);
-      this.projects = [];
-      this.isLoaded = true;
-    }
-    return this.projects;
-  }
+/**
+ * Lists public repositories under "Everything else".
+ * Repositories already written up in the Selected work section are left out,
+ * and nodes are built with textContent so API text is never treated as markup.
+ */
 
-  mapRepo(repo) {
-    const lang = repo.language || "";
-    return {
-      id: repo.name,
-      title: repo.name
-        .replace(/[-_]/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase()),
-      category: this.languageToCategory(lang),
-      links: { github: repo.html_url },
-    };
-  }
+const FEATURED = new Set([
+  'pomoblock',
+  'pomoblock-backend',
+  'bom-ai-service',
+  'drone-in-a-box-app',
+  'ros2-sim-test',
+  'dungphan294.github.io',
+]);
 
-  languageToCategory(lang) {
-    const map = {
-      "C++": "systems",
-      C: "systems",
-      "C#": "systems",
-      Python: "data",
-      JavaScript: "web",
-      TypeScript: "web",
-      HTML: "web",
-      CSS: "web",
-      Dart: "mobile",
-      Kotlin: "mobile",
-      Swift: "mobile",
-      TSQL: "data",
-      PLpgSQL: "data",
-      SQL: "data",
-      'Jupyter Notebook': "data",
-    };
-    return map[lang] || "other";
-  }
+const CATEGORY_BY_LANGUAGE = {
+  JavaScript: 'web',
+  TypeScript: 'web',
+  HTML: 'web',
+  CSS: 'web',
+  Vue: 'web',
+  Kotlin: 'mobile',
+  Swift: 'mobile',
+  Dart: 'mobile',
+  Java: 'mobile',
+  C: 'systems',
+  'C++': 'systems',
+  'C#': 'systems',
+  Rust: 'systems',
+  Go: 'systems',
+  Assembly: 'systems',
+  Makefile: 'systems',
+  Dockerfile: 'systems',
+  Python: 'data',
+  'Jupyter Notebook': 'data',
+  SQL: 'data',
+  TSQL: 'data',
+  PLpgSQL: 'data',
+  MATLAB: 'data',
+  R: 'data',
+};
 
-  generatePortfolioCard(project) {
-    const previewImg = `https://opengraph.githubassets.com/1/dungphan294/${project.id}`;
-    const i18nKey = `portfolio.cat-${project.category}`;
-    const categoryLabel = globalThis.getTranslation
-      ? globalThis.getTranslation(i18nKey)
-      : project.category.charAt(0).toUpperCase() + project.category.slice(1);
-    return `
-      <li class="project-item active" data-filter-item data-category="${project.category}">
-        <a href="${project.links.github}" target="_blank" rel="noopener">
-          <figure class="project-img">
-            <div class="project-item-icon-box">
-              <ion-icon name="eye-outline"></ion-icon>
-            </div>
-            <img src="${previewImg}" alt="${project.title}" loading="lazy"
-              onerror="this.parentElement.style.background='var(--jet)'">
-          </figure>
-          <h3 class="project-title">${project.title}</h3>
-          <p class="project-category" data-i18n="${i18nKey}">${categoryLabel}</p>
-        </a>
-      </li>`;
-  }
-
-  async renderPortfolio(containerId = "portfolio-list") {
-    if (!this.isLoaded) await this.loadProjects();
-    const container = document.getElementById(containerId);
-    if (!container) return;
-
-    if (this.projects.length === 0) {
-      container.innerHTML =
-        '<li class="portfolio-error" data-i18n="portfolio.error">Could not load projects.</li>';
-    } else {
-      container.innerHTML = this.projects
-        .map((p) => this.generatePortfolioCard(p))
-        .join("");
-      const cat =
-        document.querySelector("[data-filter-btn].active")?.dataset
-          .filterValue ?? "all";
-      document.querySelectorAll("[data-filter-item]").forEach((item) => {
-        item.classList.toggle(
-          "active",
-          cat === "all" || item.dataset.category === cat,
-        );
-      });
-    }
-
-    globalThis.reapplyCurrentLang?.();
-    globalThis.animateCards?.();
-  }
+function statusRow(key, fallback) {
+  const li = document.createElement('li');
+  li.className = 'repo-status';
+  li.dataset.i18n = key;
+  li.textContent = globalThis.getTranslation ? globalThis.getTranslation(key) : fallback;
+  return li;
 }
 
-const projectsManager = new ProjectsManager();
+function repoRow(repo) {
+  const category = CATEGORY_BY_LANGUAGE[repo.language] || 'systems';
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (document.getElementById("portfolio-list")) {
-    projectsManager.renderPortfolio();
-  }
-});
+  const item = document.createElement('li');
+  item.className = 'repo-item';
+  item.dataset.repoItem = '';
+  item.dataset.category = category;
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = ProjectsManager;
+  const link = document.createElement('a');
+  link.className = 'repo-link';
+  link.href = repo.html_url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+
+  const name = document.createElement('span');
+  name.className = 'repo-name';
+  name.textContent = repo.name;
+
+  const desc = document.createElement('span');
+  desc.className = 'repo-desc';
+  desc.textContent = repo.description || '';
+
+  const lang = document.createElement('span');
+  lang.className = 'repo-lang';
+  lang.textContent = repo.language || '';
+
+  link.append(name, desc, lang);
+  item.append(link);
+  return item;
 }
+
+async function renderRepositories() {
+  const list = document.getElementById('repo-list');
+  if (!list) return;
+
+  let repos;
+  try {
+    const response = await fetch(
+      'https://api.github.com/users/dungphan294/repos?sort=pushed&direction=desc&per_page=40',
+    );
+    if (!response.ok) throw new Error(`GitHub API responded ${response.status}`);
+    repos = await response.json();
+  } catch (error) {
+    console.error('Could not load repositories:', error);
+    list.replaceChildren(
+      statusRow('repos.error', 'GitHub is not responding. The repositories are at github.com/dungphan294.'),
+    );
+    return;
+  }
+
+  const rows = repos
+    .filter(
+      (repo) =>
+        !repo.fork
+        && !repo.archived
+        && !FEATURED.has(repo.name)
+        // A repo with neither a description nor a detected language is a
+        // placeholder; listing it says nothing about the work.
+        && (repo.description || repo.language),
+    )
+    .map(repoRow);
+
+  if (rows.length === 0) {
+    list.replaceChildren(statusRow('repos.empty', 'Nothing here in that category.'));
+    return;
+  }
+
+  list.replaceChildren(...rows);
+
+  const active = document.querySelector('[data-filter].active');
+  globalThis.applyRepoFilter?.(active ? active.dataset.filter : 'all');
+  globalThis.reapplyCurrentLang?.();
+}
+
+document.addEventListener('DOMContentLoaded', renderRepositories);

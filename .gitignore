@@ -27,3 +27,4 @@ coverage/
 *.zip
 *.tar.gz
 *.7z
+/.claude

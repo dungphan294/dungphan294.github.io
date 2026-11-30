@@ -1,77 +1,120 @@
-// fallow-ignore-file unused-file
 'use strict';
 
-// Sidebar toggle
-const sidebar = document.querySelector('[data-sidebar]');
-const sidebarBtn = document.querySelector('[data-sidebar-btn]');
-if (sidebarBtn) {
-  sidebarBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+/* ---------- Mobile navigation ---------- */
+
+const navToggle = document.querySelector('[data-nav-toggle]');
+const siteNav = document.querySelector('[data-nav]');
+
+if (navToggle && siteNav) {
+  navToggle.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  siteNav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
-// Tab navigation — use data-page-target to stay i18n-safe
-const navLinks = document.querySelectorAll('[data-nav-link]');
-const pages = document.querySelectorAll('[data-page]');
+/* ---------- Mark the section currently in view ---------- */
 
-navLinks.forEach(link => {
-  link.addEventListener('click', function () {
-    const target = this.dataset.pageTarget;
-    pages.forEach(page => page.classList.toggle('active', page.dataset.page === target));
-    navLinks.forEach(l => l.classList.toggle('active', l === this));
-    window.scrollTo(0, 0);
-    const activePage = [...pages].find(p => p.classList.contains('active'));
-    globalThis.animateTabIn?.(activePage);
+/**
+ * Highlights whichever link in a group points at the section in view.
+ * Links to other pages ("index.html#work") simply match no element and
+ * are skipped, so the same code serves the header nav and the page rail.
+ */
+function trackSections(selector, rootMargin) {
+  const links = [...document.querySelectorAll(selector)];
+  const pairs = links
+    .map((link) => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#')) return null;
+      const section = document.querySelector(href);
+      return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+  if (pairs.length < 2 || !('IntersectionObserver' in globalThis)) return;
+
+  const ratios = new Map();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => ratios.set(entry.target, entry.intersectionRatio));
+
+      let best = null;
+      let bestRatio = 0;
+      ratios.forEach((ratio, section) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          best = section;
+        }
+      });
+
+      if (!best) return;
+      pairs.forEach(({ link, section }) => {
+        link.classList.toggle('current', section === best);
+      });
+    },
+    { rootMargin, threshold: [0, 0.15, 0.4, 0.75, 1] },
+  );
+
+  pairs.forEach(({ section }) => observer.observe(section));
+}
+
+trackSections('.nav-link', '-20% 0px -65% 0px');
+trackSections('.rail-link', '-15% 0px -70% 0px');
+
+/* ---------- Repository filter ---------- */
+
+const repoFilters = [...document.querySelectorAll('[data-filter]')];
+
+function applyRepoFilter(category) {
+  document.querySelectorAll('[data-repo-item]').forEach((item) => {
+    item.hidden = category !== 'all' && item.dataset.category !== category;
+  });
+
+  const list = document.getElementById('repo-list');
+  if (!list) return;
+
+  const anyVisible = [...list.querySelectorAll('[data-repo-item]')].some((i) => !i.hidden);
+  let empty = list.querySelector('[data-repo-empty]');
+
+  if (!anyVisible && !empty) {
+    empty = document.createElement('li');
+    empty.className = 'repo-status';
+    empty.dataset.repoEmpty = '';
+    empty.dataset.i18n = 'repos.empty';
+    empty.textContent = globalThis.getTranslation
+      ? globalThis.getTranslation('repos.empty')
+      : 'Nothing here in that category.';
+    list.append(empty);
+  } else if (anyVisible && empty) {
+    empty.remove();
+  }
+}
+
+repoFilters.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    repoFilters.forEach((b) => b.classList.toggle('active', b === btn));
+    applyRepoFilter(btn.dataset.filter);
   });
 });
 
-// Portfolio filter — desktop buttons
-const filterBtns = document.querySelectorAll('[data-filter-btn]');
+globalThis.applyRepoFilter = applyRepoFilter;
 
-function applyFilter(category) {
-  document.querySelectorAll('[data-filter-item]').forEach(item => {
-    item.classList.toggle('active', category === 'all' || item.dataset.category === category);
-  });
-}
+/* ---------- Contact form: enable submit once it is fillable ---------- */
 
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', function () {
-    const selected = this.dataset.filterValue;
-    filterBtns.forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-    applyFilter(selected);
-    globalThis.animateCards?.();
-    const selectValue = document.querySelector('[data-select-value]');
-    if (selectValue) selectValue.textContent = this.textContent;
-  });
-});
-
-// Portfolio filter — mobile select dropdown
-const selectBox = document.querySelector('[data-select]');
-const selectItems = document.querySelectorAll('[data-select-item]');
-
-if (selectBox) {
-  selectBox.addEventListener('click', () => selectBox.classList.toggle('active'));
-
-  selectItems.forEach(item => {
-    item.addEventListener('click', function () {
-      const selected = this.dataset.selectValue;
-      document.querySelector('[data-select-value]').textContent = this.textContent;
-      selectBox.classList.remove('active');
-      applyFilter(selected);
-      globalThis.animateCards?.();
-      filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filterValue === selected));
-    });
-  });
-}
-
-// Contact form — enable submit only when all required fields are filled
 const contactForm = document.querySelector('[data-form]');
-const contactInputs = document.querySelectorAll('[data-form-input]');
 const contactBtn = document.querySelector('[data-form-btn]');
 
 if (contactForm && contactBtn) {
-  contactInputs.forEach(input => {
-    input.addEventListener('input', () => {
-      contactBtn.disabled = !contactForm.checkValidity();
-    });
-  });
+  const refresh = () => {
+    contactBtn.disabled = !contactForm.checkValidity();
+  };
+  contactForm.addEventListener('input', refresh);
+  refresh();
 }

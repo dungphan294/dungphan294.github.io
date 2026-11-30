@@ -1,669 +1,425 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dung Phan - Portfolio</title>
+
+  <title>Dung Phan — Software Engineer</title>
   <meta name="description"
-    content="Dung Phan — Software Engineer and Applied Computer Science student at Saxion. Mobile architecture, CI/CD, and full-stack systems.">
-  <meta property="og:title" content="Dung Phan — Portfolio">
+    content="Dung Phan is a software engineer in the Netherlands working across mobile, backend and infrastructure, with a focus on release automation and self-running systems. Available for a graduation internship from February 2027.">
+
+  <meta property="og:title" content="Dung Phan — Software Engineer">
   <meta property="og:description"
-    content="Software Engineer specialising in mobile architecture, CI/CD, and full-stack systems.">
-  <meta property="og:type" content="website">
+    content="Mobile, backend and infrastructure, with a focus on release automation and self-running systems. Available for a graduation internship from February 2027.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://dungphan294.github.io/">
+  <meta name="theme-color" content="#101010">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Loaded without blocking the first paint: if Google Fonts is slow or
+       unreachable the page still renders in the fallback faces. -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Gloock&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Gloock&display=swap">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Gloock&display=swap">
+  </noscript>
 
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Sets the theme before first paint to avoid a flash -->
+  <script src="assets/js/theme.js"></script>
 </head>
 
 <body>
 
-  <main>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="sidebar" data-sidebar>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="shell header-inner">
 
-      <div class="sidebar-info">
+      <a class="wordmark" href="#top">
+        Dung Phan
+        <span class="wordmark-sub" data-i18n="header.role">Software engineer</span>
+      </a>
 
-        <figure class="avatar-box">
-          <!-- Replace assets/images/avatar.svg with your own photo (avatar.jpg) -->
-          <img src="assets/images/avatar.jpg" alt="Dung Phan" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Dung Phan">Dung Phan</h1>
-          <p class="title">Software Engineer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span data-i18n="sidebar.show-contacts">Show Contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="sidebar.email">Email</p>
-              <a href="mailto:dungpv.294@gmail.com" class="contact-link">dungpv.294@gmail.com</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="sidebar.location">Location</p>
-              <address>Netherlands</address>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="sidebar.linkedin">LinkedIn</p>
-              <a href="https://linkedin.com/in/vdphan" target="_blank" rel="noopener"
-                class="contact-link">/in/vdphan</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="logo-github"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="sidebar.github">GitHub</p>
-              <a href="https://github.com/dungphan294" target="_blank" rel="noopener"
-                class="contact-link">@dungphan294</a>
-            </div>
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://linkedin.com/in/vdphan" class="social-link" target="_blank" rel="noopener"
-              aria-label="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://github.com/dungphan294" class="social-link" target="_blank" rel="noopener"
-              aria-label="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-        </ul>
-
-        <div class="lang-switcher">
-          <button class="lang-btn active" data-lang-btn="en">EN</button>
-          <button class="lang-btn" data-lang-btn="nl">NL</button>
-          <button class="lang-btn" data-lang-btn="vi">VI</button>
-        </div>
-
-        <button class="theme-toggle-btn" data-theme-btn aria-label="Toggle theme">
-          <ion-icon name="moon-outline" class="icon-moon"></ion-icon>
-          <ion-icon name="sunny-outline" class="icon-sun"></ion-icon>
-        </button>
-
-        <a href="downloads/Van_Dung_Phan_CV.pdf" class="sidebar-cv-btn" download>
-          <ion-icon name="download-outline"></ion-icon>
-          <span data-i18n="sidebar.download-cv">Download CV</span>
-        </a>
-
-      </div>
-
-    </aside>
-
-
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-content">
-
-      <!-- Navbar -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link data-page-target="about"
-              data-i18n="nav.about">About</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="resume"
-              data-i18n="nav.resume">Resume</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="portfolio"
-              data-i18n="nav.portfolio">Portfolio</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="contact"
-              data-i18n="nav.contact">Contact</button>
-          </li>
+      <nav class="site-nav" id="site-nav" data-nav>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a class="nav-link" href="experience.html" data-i18n="nav.experience">Experience</a></li>
+          <li><a class="nav-link" href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a></li>
+          <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
+      <div class="header-right">
+        <a class="header-link" href="https://linkedin.com/in/vdphan" target="_blank" rel="noopener">
+          LinkedIn <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="header-link" href="downloads/Van_Dung_Phan_CV.pdf" download>
+          <span data-i18n="header.cv">CV</span> <span class="arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <!-- ===== ABOUT TAB ===== -->
-      <article class="about active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title" data-i18n="about.title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p data-i18n-html="about.bio-1">
-            I'm <strong>Dung Phan</strong>, an Applied Computer Science student at Saxion University of Applied
-            Sciences. I recently completed a Software Engineer internship at
-            <strong>Voortman Steel Machinery</strong>, where I bridged native mobile, backend, and DevOps layers,
-            turning complex platform requirements into clean, maintainable systems.
-          </p>
-          <p data-i18n-html="about.bio-2">
-            My background spans from mobile architecture with Kotlin &amp; Swift to CI/CD automation with
-            GitHub Actions &amp; Fastlane, from AI agent tooling with LLMs to full-stack web development
-            with TypeScript and Python. I'm looking for a graduation internship starting February 2027.
-          </p>
-        </section>
-
-        <section class="service">
-
-          <h3 class="h3 article-title service-title" data-i18n="about.services-title">What I Do</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="phone-portrait-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.service-mobile-title">Mobile Engineering</h4>
-                <p class="service-item-text" data-i18n-html="about.service-mobile-desc">
-                  Native plugins in Kotlin &amp; Swift, biometric auth, CI/CD pipelines to Google Play
-                  Internal Testing and Apple TestFlight.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="server-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.service-backend-title">Backend &amp; APIs</h4>
-                <p class="service-item-text" data-i18n-html="about.service-backend-desc">
-                  Python (FastAPI), Node.js, REST APIs, PostgreSQL, MongoDB — building reliable
-                  data-driven services.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="git-branch-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.service-devops-title">DevOps &amp; CI/CD</h4>
-                <p class="service-item-text" data-i18n-html="about.service-devops-desc">
-                  GitHub Actions, Fastlane, Docker, Linux — automated pipelines from commit to production
-                  release.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="hardware-chip-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="about.service-ai-title">AI &amp; Agents</h4>
-                <p class="service-item-text" data-i18n-html="about.service-ai-desc">
-                  LLM integration, prompt engineering, and agent-driven tooling — adding intelligent
-                  capabilities to existing systems.
-                </p>
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-      <!-- ===== RESUME TAB ===== -->
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title" data-i18n="resume.title">Resume</h2>
-        </header>
-
-        <!-- Experience -->
-        <section class="timeline">
-          <div class="timeline-title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
-            </div>
-            <h3 class="h3" data-i18n="resume.experience">Experience</h3>
-          </div>
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="resume.job1-title">Software Engineer Intern</h4>
-              <p class="timeline-company" data-i18n="resume.job1-company">Voortman Steel Machinery (DIGI-STEEL) &middot; Rijssen, NL</p>
-              <p class="timeline-period" data-i18n="resume.job1-period">Feb 2026 – Jun 2026</p>
-              <p class="timeline-text" data-i18n="resume.job1-desc">
-                Built a modular C4-based architecture to decouple native OS logic from the Angular/Ionic frontend.
-                Developed custom Kotlin and Swift plugins for notification lifecycle management. Implemented CI/CD
-                pipelines via GitHub Actions and Fastlane for automated releases to Google Play and TestFlight.
-                Architected MSAL and biometric authentication (Face ID / fingerprint) to replace legacy browser-redirect
-                auth flows.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="resume.job2-title">Data Analyst / Junior Developer</h4>
-              <p class="timeline-company" data-i18n="resume.job2-company">FTECH Co., Ltd &middot; Hanoi, VN</p>
-              <p class="timeline-period" data-i18n="resume.job2-period">2021 – 2022</p>
-              <p class="timeline-text" data-i18n="resume.job2-desc">
-                Built internal dashboards using ReactJS and REST APIs for business data visualisation. Automated
-                reporting pipelines and integrated analytics dashboards to reduce manual data handling. Improved CI/CD
-                workflows for deploying web services in a continuous deployment environment.
-              </p>
-            </li>
-
-          </ol>
-        </section>
-
-        <!-- Education -->
-        <section class="timeline">
-          <div class="timeline-title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3" data-i18n="resume.education">Education</h3>
-          </div>
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="resume.edu1-title">B.Sc. Applied Computer Science</h4>
-              <p class="timeline-company" data-i18n="resume.edu1-institution">Saxion University of Applied Sciences &middot; Enschede, NL</p>
-              <p class="timeline-period" data-i18n="resume.edu1-period">2023 – 2027</p>
-              <p class="timeline-text" data-i18n="resume.edu1-desc">
-                Honours Programme; Propedeuse completed. Coursework: Software Engineering Techniques, Operating Systems,
-                Databases &amp; Cloud, Data Networks, Embedded Systems.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="resume.edu2-title">Advanced Diploma in Software Engineering</h4>
-              <p class="timeline-company" data-i18n="resume.edu2-institution">APTECH &middot; Hanoi, VN</p>
-              <p class="timeline-period" data-i18n="resume.edu2-period">2018 – 2021</p>
-              <p class="timeline-text" data-i18n="resume.edu2-desc">
-                Focus: C, Java, C#, Web &amp; Mobile Development.
-              </p>
-            </li>
-
-          </ol>
-        </section>
-
-        <!-- Skills -->
-        <section class="skills-section">
-          <div class="skills-title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="code-slash-outline"></ion-icon>
-            </div>
-            <h3 class="h3" data-i18n="resume.skills">Technical Skills</h3>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-languages">Programming Languages</p>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">C</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">C#</span>
-              <span class="skill-tag">SQL</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-backend">Backend &amp; Tooling</p>
-            <div class="skill-tags">
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">.NET</span>
-              <span class="skill-tag">REST APIs</span>
-              <span class="skill-tag">Kotlin</span>
-              <span class="skill-tag">Swift</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-devops">DevOps &amp; Cloud</p>
-            <div class="skill-tags">
-              <span class="skill-tag">GitHub Actions</span>
-              <span class="skill-tag">Fastlane</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">CI/CD</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Git</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-frontend">Frontend &amp; Mobile</p>
-            <div class="skill-tags">
-              <span class="skill-tag">Angular</span>
-              <span class="skill-tag">Ionic</span>
-              <span class="skill-tag">HTML/CSS</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-data">Data</p>
-            <div class="skill-tags">
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">ETL Pipelines</span>
-              <span class="skill-tag">Data Processing</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-ai">AI &amp; Agents</p>
-            <div class="skill-tags">
-              <span class="skill-tag">LLMs</span>
-              <span class="skill-tag">AI Agents</span>
-              <span class="skill-tag">Prompt Engineering</span>
-            </div>
-          </div>
-
-          <div class="skill-category-block">
-            <p class="skill-category-name" data-i18n="resume.skill-testing">Testing &amp; Practices</p>
-            <div class="skill-tags">
-              <span class="skill-tag">Unit Testing</span>
-              <span class="skill-tag">Integration Testing</span>
-              <span class="skill-tag">Agile/SCRUM</span>
-            </div>
-          </div>
-
-        </section>
-
-        <!-- Extras -->
-        <section class="extras-section">
-          <div class="extras-title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="star-outline"></ion-icon>
-            </div>
-            <h3 class="h3" data-i18n="resume.extras-title">Honors, Certificates &amp; Languages</h3>
-          </div>
-
-          <div class="extras-grid">
-
-            <div class="extra-card">
-              <p class="extra-card-title" data-i18n="resume.honors-title">Honors &amp; Awards</p>
-              <div class="extra-item">
-                <ion-icon name="trophy-outline"></ion-icon>
-                <div>
-                  <p class="extra-item-title" data-i18n="resume.award1-title">Saxion Excellence Scholarship</p>
-                  <p class="extra-item-sub" data-i18n="resume.award1-period">2024 – 2026</p>
-                </div>
-              </div>
-              <div class="extra-item">
-                <ion-icon name="medal-outline"></ion-icon>
-                <div>
-                  <p class="extra-item-title" data-i18n="resume.award2-title">Saxion Talent Scholarship</p>
-                  <p class="extra-item-sub" data-i18n="resume.award2-period">2023 – 2024</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="extra-card">
-              <p class="extra-card-title" data-i18n="resume.certs-title">Certificates</p>
-              <div class="extra-item">
-                <ion-icon name="ribbon-outline"></ion-icon>
-                <div>
-                  <p class="extra-item-title" data-i18n="resume.cert1-title">IBM Data Science</p>
-                  <p class="extra-item-sub" data-i18n="resume.cert1-sub">Coursera &middot; Mar 2020</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="extra-card">
-              <p class="extra-card-title" data-i18n="resume.languages-title">Languages</p>
-              <div class="lang-item">
-                <span class="lang-name" data-i18n="resume.lang-vi">Vietnamese</span>
-                <div class="lang-dots">
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                </div>
-              </div>
-              <div class="lang-item">
-                <span class="lang-name" data-i18n="resume.lang-en">English</span>
-                <div class="lang-dots">
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot"></span>
-                </div>
-              </div>
-              <div class="lang-item">
-                <span class="lang-name" data-i18n="resume.lang-nl">Dutch</span>
-                <div class="lang-dots">
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot filled"></span>
-                  <span class="lang-dot"></span>
-                  <span class="lang-dot"></span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </section>
-
-      </article>
-
-
-      <!-- ===== PORTFOLIO TAB ===== -->
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title" data-i18n="portfolio.title">Portfolio</h2>
-        </header>
-
-        <!-- Mobile select filter -->
-        <div class="filter-select-box">
-          <button class="filter-select" data-select>
-            <span data-select-value data-i18n="portfolio.filter-all">All</span>
-            <ion-icon name="chevron-down"></ion-icon>
-          </button>
-          <ul class="select-list">
-            <li class="select-item"><button data-select-item data-select-value="all" data-i18n="portfolio.filter-all">All</button></li>
-            <li class="select-item"><button data-select-item data-select-value="web" data-i18n="portfolio.filter-web">Web</button></li>
-            <li class="select-item"><button data-select-item data-select-value="mobile" data-i18n="portfolio.filter-mobile">Mobile</button></li>
-            <li class="select-item"><button data-select-item data-select-value="systems" data-i18n="portfolio.filter-systems">Systems</button></li>
-            <li class="select-item"><button data-select-item data-select-value="data" data-i18n="portfolio.filter-data">Data</button></li>
-          </ul>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang-btn="en" lang="en">EN</button>
+          <button class="lang-btn" data-lang-btn="nl" lang="nl">NL</button>
+          <button class="lang-btn" data-lang-btn="vi" lang="vi">VI</button>
         </div>
 
-        <!-- Desktop filter buttons -->
-        <ul class="filter-list">
-          <li class="filter-item">
-            <button class="active" data-filter-btn data-filter-value="all" data-i18n="portfolio.filter-all">All</button>
-          </li>
-          <li class="filter-item">
-            <button data-filter-btn data-filter-value="web" data-i18n="portfolio.filter-web">Web</button>
-          </li>
-          <li class="filter-item">
-            <button data-filter-btn data-filter-value="mobile" data-i18n="portfolio.filter-mobile">Mobile</button>
-          </li>
-          <li class="filter-item">
-            <button data-filter-btn data-filter-value="systems" data-i18n="portfolio.filter-systems">Systems</button>
-          </li>
-          <li class="filter-item">
-            <button data-filter-btn data-filter-value="data" data-i18n="portfolio.filter-data">Data</button>
-          </li>
-        </ul>
+        <button class="icon-btn" data-theme-btn aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+          </svg>
+        </button>
 
-        <!-- Project cards injected by projects.js -->
-        <ul class="project-list" id="portfolio-list">
-          <li class="portfolio-loading" data-i18n="portfolio.loading">Loading projects&hellip;</li>
-        </ul>
-
-      </article>
-
-
-      <!-- ===== CONTACT TAB ===== -->
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title" data-i18n="contact.title">Contact</h2>
-        </header>
-
-        <section class="contact-info-list">
-
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div>
-              <p class="contact-info-label" data-i18n="contact.email-label">Email</p>
-              <p class="contact-info-value">
-                <a href="mailto:dungpv.294@gmail.com">dungpv.294@gmail.com</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </div>
-            <div>
-              <p class="contact-info-label" data-i18n="contact.linkedin-label">LinkedIn</p>
-              <p class="contact-info-value">
-                <a href="https://linkedin.com/in/vdphan" target="_blank" rel="noopener">/in/vdphan</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="icon-box">
-              <ion-icon name="logo-github"></ion-icon>
-            </div>
-            <div>
-              <p class="contact-info-label" data-i18n="contact.github-label">GitHub</p>
-              <p class="contact-info-value">
-                <a href="https://github.com/dungphan294" target="_blank" rel="noopener">@dungphan294</a>
-              </p>
-            </div>
-          </div>
-
-        </section>
-
-        <p class="availability-note" data-i18n="contact.availability">
-          Looking for a graduation internship starting February 2027. Recently completed a Software Engineer
-          internship at Voortman Steel Machinery. Based in the Netherlands; EU preferred.
-        </p>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title" data-i18n="contact.form-title">Send a Message</h3>
-
-          <form id="form" action="#" data-form>
-
-            <input type="hidden" id="time" name="time" value="">
-
-            <div class="input-wrapper">
-              <input type="text" name="name" class="form-input" placeholder="Full name" required
-                data-form-input data-i18n-placeholder="contact.placeholder-name">
-              <input type="email" name="email" class="form-input" placeholder="Email address" required
-                data-form-input data-i18n-placeholder="contact.placeholder-email">
-            </div>
-
-            <input type="text" name="title" class="form-input" placeholder="Subject" required data-form-input
-              data-i18n-placeholder="contact.placeholder-subject" style="margin-bottom: 20px;">
-
-            <textarea name="message" class="form-input" placeholder="Your message" required
-              data-form-input data-i18n-placeholder="contact.placeholder-message"></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane-outline"></ion-icon>
-              <span data-i18n="contact.send-btn">Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav"
+          aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
 
     </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="shell hero" id="top">
+      <div class="panel hero-panel reveal reveal-1">
+
+        <h1 class="hero-statement" data-i18n-html="hero.statement">
+          Systems that keep running when nobody is <span class="accent">watching</span>.
+        </h1>
+
+        <div class="hero-aside">
+          <p data-i18n="hero.aside-1">Software engineer. Based in the Netherlands.</p>
+          <p data-i18n="hero.aside-2">Available for a graduation internship from February 2027.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work" data-i18n="hero.cta-work">See the work</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta-contact">Get in touch</a>
+        </div>
+
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 4v15m0 0 6-6m-6 6-6-6" />
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- ===== WORK ===== -->
+    <section class="shell section" id="work">
+
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="work.title">Selected work</h2>
+        <p class="section-note" data-i18n="work.note">Engineering projects</p>
+      </div>
+
+      <div class="work-list">
+
+        <!-- pomoblock -->
+        <article class="panel work-entry">
+          <div class="work-head">
+            <h3 class="work-title">
+              <a href="https://github.com/dungphan294/pomoblock" target="_blank" rel="noopener">Pomoblock release
+                pipeline</a>
+            </h3>
+            <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M7 17 17 7m0 0H8m9 0v9" />
+            </svg>
+          </div>
+
+          <p class="work-meta-line" data-i18n-html="work.pomoblock-meta">
+            <b>Personal project</b> — Android and iOS shipped from one pipeline.
+          </p>
+
+          <p class="work-dek" data-i18n="work.pomoblock-dek">
+            A focus app that became an exercise in shipping. One pipeline builds, signs and uploads both builds, and
+            a small backend checks App Store Connect so an out-of-date iOS app can require an update before it
+            opens.
+          </p>
+
+          <div class="work-stack">
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">Fastlane</span>
+            <span class="chip">Express</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Vercel</span>
+          </div>
+
+          <p class="work-links">
+            <a class="work-link" href="https://github.com/dungphan294/pomoblock" target="_blank" rel="noopener">
+              <span data-i18n="work.view-app">App repository</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="work-link" href="https://github.com/dungphan294/pomoblock-backend" target="_blank"
+              rel="noopener">
+              <span data-i18n="work.view-backend">Backend repository</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </article>
+
+        <!-- bom-ai-service -->
+        <article class="panel work-entry">
+          <div class="work-head">
+            <h3 class="work-title">
+              <a href="https://github.com/dungphan294/bom-ai-service" target="_blank" rel="noopener">Bill-of-materials
+                service</a>
+            </h3>
+            <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M7 17 17 7m0 0H8m9 0v9" />
+            </svg>
+          </div>
+
+          <p class="work-meta-line" data-i18n-html="work.bom-meta">
+            <b>Side project</b> — Engineering paperwork read by a language model.
+          </p>
+
+          <p class="work-dek" data-i18n="work.bom-dek">
+            A Python microservice that reads engineering paperwork and returns it as structured data, so the parts
+            of the job that are really transcription stop being done by a person.
+          </p>
+
+          <div class="work-stack">
+            <span class="chip">Python</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">LLM APIs</span>
+          </div>
+
+          <p class="work-links">
+            <a class="work-link" href="https://github.com/dungphan294/bom-ai-service" target="_blank" rel="noopener">
+              <span data-i18n="work.view-repo">Repository</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </article>
+
+        <!-- drone in a box -->
+        <article class="panel work-entry">
+          <div class="work-head">
+            <h3 class="work-title">
+              <a href="https://github.com/dungphan294/drone-in-a-box-app" target="_blank" rel="noopener">Drone-in-a-box
+                control app</a>
+            </h3>
+            <svg class="work-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M7 17 17 7m0 0H8m9 0v9" />
+            </svg>
+          </div>
+
+          <p class="work-meta-line" data-i18n-html="work.drone-meta">
+            <b>Saxion, Smart Solutions</b> — Team project, autonomous drone.
+          </p>
+
+          <p class="work-dek" data-i18n="work.drone-dek">
+            The Android app for a drone that lives in a weatherproof box, flies a route and returns to charge.
+            Alongside it, a ROS 2 and Gazebo simulation that runs headless in Docker, so the flight software can be
+            tested without a drone.
+          </p>
+
+          <div class="work-stack">
+            <span class="chip">Kotlin</span>
+            <span class="chip">ROS 2 Jazzy</span>
+            <span class="chip">Gazebo</span>
+            <span class="chip">Docker</span>
+          </div>
+
+          <p class="work-links">
+            <a class="work-link" href="https://github.com/dungphan294/drone-in-a-box-app" target="_blank"
+              rel="noopener">
+              <span data-i18n="work.view-app">App repository</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="work-link" href="https://github.com/dungphan294/ros2-sim-test" target="_blank" rel="noopener">
+              <span data-i18n="work.view-sim">Simulation repository</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ===== REPOSITORIES ===== -->
+    <section class="shell section" id="repositories">
+
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="repos.title">Everything else</h2>
+        <p class="section-note" data-i18n="repos.note">Live from GitHub</p>
+      </div>
+
+      <div class="repo-filters" role="group" aria-label="Filter repositories">
+        <button class="repo-filter active" data-filter="all" data-i18n="repos.all">All</button>
+        <button class="repo-filter" data-filter="web" data-i18n="repos.web">Web</button>
+        <button class="repo-filter" data-filter="mobile" data-i18n="repos.mobile">Mobile</button>
+        <button class="repo-filter" data-filter="systems" data-i18n="repos.systems">Systems</button>
+        <button class="repo-filter" data-filter="data" data-i18n="repos.data">Data</button>
+      </div>
+
+      <ul class="panel repo-panel" id="repo-list">
+        <li class="repo-status" data-i18n="repos.loading">Loading repositories…</li>
+      </ul>
+
+    </section>
+
+
+    <!-- ===== CONTACT ===== -->
+    <section class="shell section" id="contact">
+
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
+      </div>
+
+      <div class="contact-layout">
+
+        <div class="panel contact-card">
+          <img class="contact-portrait" src="assets/images/avatar.jpg" alt="Dung Phan" width="72" height="72"
+            loading="lazy" decoding="async">
+
+          <p class="contact-pitch" data-i18n="contact.pitch">
+            I'm looking for a graduation internship starting February 2027, in the Netherlands or elsewhere in the
+            EU. If you have work that touches mobile platforms, release automation or backend services, I'd like to
+            hear about it.
+          </p>
+
+          <dl class="contact-direct">
+            <div class="contact-row">
+              <dt data-i18n="contact.email">Email</dt>
+              <dd><a href="mailto:dungpv.294@gmail.com">dungpv.294@gmail.com</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>LinkedIn</dt>
+              <dd><a href="https://linkedin.com/in/vdphan" target="_blank" rel="noopener">/in/vdphan ↗</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/dungphan294" target="_blank" rel="noopener">@dungphan294 ↗</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt data-i18n="contact.cv">CV</dt>
+              <dd><a href="downloads/Van_Dung_Phan_CV.pdf" download data-i18n="contact.cv-link">Download as PDF</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="panel contact-card">
+          <h3 class="form-title" data-i18n="contact.form-title">Send a message</h3>
+
+          <form id="form" data-form novalidate>
+            <input type="hidden" id="time" name="time" value="">
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="f-name" data-i18n="form.name">Your name</label>
+                <input class="input" id="f-name" type="text" name="name" required autocomplete="name"
+                  data-form-input>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-email" data-i18n="form.email">Your email</label>
+                <input class="input" id="f-email" type="email" name="email" required autocomplete="email"
+                  data-form-input>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="f-title" data-i18n="form.subject">Subject</label>
+              <input class="input" id="f-title" type="text" name="title" required data-form-input>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="f-message" data-i18n="form.message">Message</label>
+              <textarea class="input" id="f-message" name="message" required data-form-input></textarea>
+            </div>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <span data-form-btn-label data-i18n="form.send">Send message</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </button>
+
+            <p class="form-note" data-form-note role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="shell footer-grid">
 
-  <!-- Ionicons -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    integrity="sha512-Ta7m7CSVtknH4g6MRSsaidvmIUYVte91DzEgKSEPZDpaVVTyXLaIPGBRSFCRRLwVsyDFCzrp8+70L5RcHz46fw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    integrity="sha512-A0szvdIuCKA21xigr2/288rv04z5w6cH/GETcSny1t222OlOShgazYLkYIMUH6yAan2CxMeKkNwbmUuLqbnsBQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+      <div>
+        <p class="footer-label" data-i18n="footer.main">Main</p>
+        <nav class="footer-links">
+          <a href="#work" data-i18n="nav.work">Work</a>
+          <a href="experience.html" data-i18n="nav.experience">Experience</a>
+          <a href="hobbies.html" data-i18n="nav.hobbies">Hobbies</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+      </div>
 
-  <!-- Theme (must be first — sets data-theme before paint to prevent flash) -->
-  <script src="assets/js/theme.js"></script>
+      <div>
+        <p class="footer-label" data-i18n="footer.contact">Contact</p>
+        <nav class="footer-links">
+          <a href="mailto:dungpv.294@gmail.com">dungpv.294@gmail.com</a>
+          <a href="https://linkedin.com/in/vdphan" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/dungphan294" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="downloads/Van_Dung_Phan_CV.pdf" download data-i18n="contact.cv-link">Download as PDF</a>
+        </nav>
+      </div>
 
-  <!-- i18n -->
+      <div>
+        <p class="footer-label" data-i18n="footer.colophon">Colophon</p>
+        <nav class="footer-links">
+          <a href="https://github.com/dungphan294/dungphan294.github.io" target="_blank" rel="noopener"
+            data-i18n="footer.source">Source ↗</a>
+        </nav>
+      </div>
+
+      <p class="footer-note" data-i18n="footer.built">
+        Built by hand, no framework. Inter Tight and Gloock.
+      </p>
+
+    </div>
+  </footer>
+
   <script src="assets/js/i18n.js"></script>
-
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-    integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
-    integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- Tab switching + filter -->
   <script src="assets/js/script.js"></script>
+  <script src="assets/js/projects.js"></script>
 
-  <!-- EmailJS -->
-  <script type="text/javascript"
-    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
     integrity="sha512-IBPHmNWySlzT5RaPmlKa8qWkIYgIT+sbpDOm2DiYtWI/GKzv5BKrrCSikC9U//cIJBFdvrP60t9Z0GNUFzCkqQ=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script type="text/javascript">
+  <script>
     emailjs.init('VIY_-4rzkDhynBx0Q');
   </script>
-
-  <!-- Projects (GitHub API) + Contact form -->
-  <script src="assets/js/projects.js"></script>
   <script src="assets/js/email.js"></script>
-
-  <!-- Animations (last — needs GSAP + DOM + other scripts ready) -->
-  <script src="assets/js/animations.js"></script>
 
 </body>
 

@@ -1,13 +1,28 @@
-// fallow-ignore-file unused-file
-// Runs synchronously before paint to prevent flash of wrong theme
-document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+// Runs before first paint so the correct theme is set without a flash.
+// The design is dark-first, so dark is the default; a stored choice wins.
+(function () {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
+  var stored = null;
+  try {
+    stored = localStorage.getItem('theme');
+  } catch (err) {
+    // Private browsing or blocked storage — fall through to the default.
+  }
+
+  document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (err) {
+          // Choice applies to this page view only.
+        }
+      });
     });
   });
-});
+})();
